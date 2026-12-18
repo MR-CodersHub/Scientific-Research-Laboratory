@@ -1,0 +1,549 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="LabSphere Testing Request â€” Let's Begin with Your Sample. Submit a scientific testing enquiry across Chemical Analysis, Material Testing, Environmental Testing, and Sample Analysis.">
+  <title>Testing Request | LabSphere Scientific Research &amp; Laboratory Solutions</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Google Fonts: Manrope, Inter & DM Serif Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 & Bootstrap Icons 1.11.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- LabSphere Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <!-- Apply Saved Theme Before First Paint -->
+  <script src="assets/js/theme.js"></script>
+</head>
+
+<body>
+  <!-- Reusable Navbar Mount (Testing Request Active) -->
+  <div id="ls-navbar-mount" data-active-page="testing"></div>
+
+  <main>
+    <!-- ================================================================
+         Section 1: Testing Request Hero (Warm Ivory, Curved Editorial Frame)
+         ================================================================ -->
+    <section class="ls-hero" id="testing-hero">
+      <div class="ls-hero-bg-grid" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="ls-hero-grid">
+          <div class="ls-hero-copy">
+            <div class="ls-hero-copper-label ls-hero-seq ls-hero-seq--1">
+              <span class="ls-hero-copper-line" aria-hidden="true"></span>
+              <span>TESTING REQUEST</span>
+            </div>
+
+            <h1 class="ls-hero-title" data-hero-words>
+              Let's Begin with Your <span class="ls-hero-highlight ls-serif-accent">Sample.</span>
+            </h1>
+
+            <p class="ls-hero-desc ls-hero-seq ls-hero-seq--2">
+              Submit a laboratory testing enquiry by sharing your analytical requirements, research objectives, and
+              relevant sample information so our team can review your request.
+            </p>
+
+            <div class="ls-hero-actions">
+              <a href="#testing-form-section" class="ls-btn ls-btn-teal ls-hero-seq ls-hero-seq--3">
+                <span>Complete Enquiry Form</span>
+                <i class="bi bi-arrow-down ls-btn-arrow" aria-hidden="true"></i>
+              </a>
+              <a href="service.html" class="ls-btn ls-btn-outline-dark ls-hero-seq ls-hero-seq--4">
+                <span>Explore Laboratory</span>
+              </a>
+            </div>
+
+            <div class="ls-hero-labels ls-hero-seq ls-hero-seq--5">
+              <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Laboratory Testing</span>
+              <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Research Support</span>
+              <span><i class="bi bi-check2-circle" aria-hidden="true"></i> Scientific Enquiries</span>
+            </div>
+          </div>
+
+          <div class="ls-hero-visual">
+            <div class="ls-hero-frame-accent" aria-hidden="true"></div>
+            <div class="ls-hero-frame ls-hero-frame--curved">
+              <img src="https://images.unsplash.com/photo-1583912267550-d974311a9a6e?auto=format&fit=crop&w=1200&q=80"
+                alt="Laboratory researcher preparing samples for scientific testing">
+            </div>
+
+            <aside class="ls-telemetry-card ls-hero-seq ls-hero-seq--panel" aria-label="Sample Intake Portal">
+              <div class="ls-telemetry-head">
+                <span>Sample Intake Portal</span>
+                <span class="ls-telemetry-dot" aria-hidden="true"></span>
+              </div>
+              <div class="ls-telemetry-list">
+                <div class="ls-telemetry-item">
+                  <span>Service Scope</span>
+                  <strong>4 Domains</strong>
+                </div>
+                <div class="ls-telemetry-item">
+                  <span>Enquiry Review</span>
+                  <strong>Structured</strong>
+                </div>
+                <div class="ls-telemetry-item">
+                  <span>Documentation</span>
+                  <strong>Optional Upload</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 2: Multi-Section Testing Request Form (Pure White)
+         ================================================================ -->
+    <section class="ls-section ls-section--white" id="testing-form-section">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5" data-anim="fade-up">
+          <div class="col-lg-8">
+            <span class="ls-eyebrow">SAMPLE &amp; ENQUIRY SUBMISSION</span>
+            <h2 class="ls-section-title mb-2">Testing Request Form</h2>
+            <p class="ls-section-desc mb-0">
+              Complete the sections below with your contact details, testing requirements, and sample information.
+            </p>
+          </div>
+        </div>
+
+        <div class="ls-testing-card" data-anim="fade-up">
+          <form id="lsFullTestingForm" novalidate>
+            <!-- A. Contact Information -->
+            <div class="ls-form-section">
+              <div class="ls-form-section-head">
+                <span class="ls-form-step-badge">A</span>
+                <h3>Contact Information</h3>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label for="trFullName" class="form-label">Full Name <span class="ls-req-star">*</span></label>
+                  <input type="text" class="form-control" id="trFullName" placeholder="Enter your full name" required>
+                  <div class="invalid-feedback">Please provide your full name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="trOrg" class="form-label">Organization / Institution <span class="ls-req-star">*</span></label>
+                  <input type="text" class="form-control" id="trOrg" placeholder="University, laboratory, or company name" required>
+                  <div class="invalid-feedback">Please enter your organization or institution.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="trEmail" class="form-label">Email Address <span class="ls-req-star">*</span></label>
+                  <input type="email" class="form-control" id="trEmail" placeholder="name@organization.com" required>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="trPhone" class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" id="trPhone" placeholder="+1 (000) 000-0000">
+                </div>
+              </div>
+            </div>
+
+            <!-- B. Testing Requirements -->
+            <div class="ls-form-section">
+              <div class="ls-form-section-head">
+                <span class="ls-form-step-badge">B</span>
+                <h3>Testing Requirements</h3>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label for="trService" class="form-label">Select Laboratory Service <span class="ls-req-star">*</span></label>
+                  <select class="form-select" id="trService" required>
+                    <option value="">Choose a laboratory service...</option>
+                    <option value="Chemical Analysis">Chemical Analysis</option>
+                    <option value="Material Testing">Material Testing</option>
+                    <option value="Environmental Testing">Environmental Testing</option>
+                    <option value="Sample Analysis">Sample Analysis</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a laboratory service category.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="trSampleName" class="form-label">Sample Name / Type <span class="ls-req-star">*</span></label>
+                  <input type="text" class="form-control" id="trSampleName" placeholder="e.g. Polymer composite, water sample, alloy specimen" required>
+                  <div class="invalid-feedback">Please specify the sample name or type.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="trPurpose" class="form-label">Testing Purpose / Research Objective <span class="ls-req-star">*</span></label>
+                  <input type="text" class="form-control" id="trPurpose" placeholder="e.g. Composition characterization, durability evaluation" required>
+                  <div class="invalid-feedback">Please describe the testing purpose or research objective.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="trAdditionalReq" class="form-label">Additional Requirements</label>
+                  <input type="text" class="form-control" id="trAdditionalReq" placeholder="Any specific considerations or parameters">
+                </div>
+              </div>
+            </div>
+
+            <!-- C. Sample Information -->
+            <div class="ls-form-section">
+              <div class="ls-form-section-head">
+                <span class="ls-form-step-badge">C</span>
+                <h3>Sample Information</h3>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-12">
+                  <label for="trSampleDesc" class="form-label">Sample Description <span class="ls-req-star">*</span></label>
+                  <textarea class="form-control" id="trSampleDesc" rows="3"
+                    placeholder="Describe the physical state, matrix, or background details of the sample..." required></textarea>
+                  <div class="invalid-feedback">Please provide a brief description of your sample.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="trQuantity" class="form-label">Approximate Sample Quantity (Optional)</label>
+                  <input type="text" class="form-control" id="trQuantity" placeholder="e.g. 3 specimens, 250 mL, 50 g">
+                </div>
+                <div class="col-md-6">
+                  <label for="trContactMethod" class="form-label">Preferred Contact Method</label>
+                  <select class="form-select" id="trContactMethod">
+                    <option value="Email">Email</option>
+                    <option value="Phone">Phone</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- D. Additional Information -->
+            <div class="ls-form-section">
+              <div class="ls-form-section-head">
+                <span class="ls-form-step-badge">D</span>
+                <h3>Additional Information</h3>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label for="trDocument" class="form-label">Upload Supporting Document (Optional)</label>
+                  <input type="file" class="form-control" id="trDocument" accept=".pdf,.doc,.docx,.txt,.csv">
+                </div>
+                <div class="col-md-6">
+                  <label for="trNotes" class="form-label">Additional Notes</label>
+                  <textarea class="form-control" id="trNotes" rows="2" placeholder="Any further context for our team"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Error Alert -->
+            <div id="trErrorBanner" class="alert alert-danger d-none mt-3" role="alert">
+              Please complete all required fields marked with <strong>*</strong> before submitting your testing enquiry.
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-3">
+              <button type="button" class="ls-btn ls-btn-outline-dark" id="trResetBtn">
+                <span>Reset Form</span>
+              </button>
+              <button type="submit" class="ls-btn ls-btn-teal" id="trSubmitBtn">
+                <span>Submit Testing Request</span>
+                <i class="bi bi-arrow-right ls-btn-arrow" aria-hidden="true"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Honest Frontend Confirmation & Summary -->
+          <div class="ls-testing-confirmation" id="trConfirmation" aria-live="polite">
+            <span class="ls-eyebrow mb-1">FRONTEND DEMONSTRATION SUMMARY</span>
+            <h3 class="h4 mb-2">Testing Request Prepared</h3>
+            <p class="mb-0">
+              Your testing enquiry summary has been prepared locally in this browser demonstration and has <strong>not
+              been transmitted</strong> to a backend server. You may also reach LabSphere directly at
+              <a href="mailto:research@labsphere-sci.com" class="text-decoration-underline">research@labsphere-sci.com</a>.
+            </p>
+
+            <div class="ls-summary-grid">
+              <div class="ls-summary-item">
+                <span>Requester</span>
+                <strong id="trSumContact">-</strong>
+              </div>
+              <div class="ls-summary-item">
+                <span>Contact</span>
+                <strong id="trSumEmail">-</strong>
+              </div>
+              <div class="ls-summary-item">
+                <span>Laboratory Service</span>
+                <strong id="trSumService">-</strong>
+              </div>
+              <div class="ls-summary-item">
+                <span>Sample Name / Type</span>
+                <strong id="trSumSample">-</strong>
+              </div>
+            </div>
+
+            <button type="button" class="ls-btn ls-btn-copper" id="trPrepareAnotherBtn">
+              <span>Prepare Another Request</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 3: What Happens Next (Warm Ivory â€” 3-Step Enquiry Journey)
+         ================================================================ -->
+    <section class="ls-section ls-section--ivory" id="next-steps">
+      <div class="container">
+        <div class="row mb-5" data-anim="fade-up">
+          <div class="col-lg-8">
+            <span class="ls-eyebrow">ENQUIRY JOURNEY</span>
+            <h2 class="ls-section-title mb-0">What Happens Next</h2>
+          </div>
+        </div>
+
+        <div class="ls-next-grid">
+          <div class="ls-next-card" data-anim="fade-up" data-delay="0">
+            <span class="ls-next-num">01</span>
+            <h3 class="h5 mb-2">Submit Your Request</h3>
+            <p class="mb-0">Share your sample details, testing objectives, and relevant laboratory category.</p>
+          </div>
+
+          <div class="ls-next-card" data-anim="fade-up" data-delay="120">
+            <span class="ls-next-num">02</span>
+            <h3 class="h5 mb-2">Requirement Review</h3>
+            <p class="mb-0">The submitted information can be reviewed against the relevant laboratory capabilities.</p>
+          </div>
+
+          <div class="ls-next-card" data-anim="fade-up" data-delay="240">
+            <span class="ls-next-num">03</span>
+            <h3 class="h5 mb-2">Follow-up and Coordination</h3>
+            <p class="mb-0">Our team can coordinate with you using your preferred contact method to discuss next steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 4: Laboratory Services Reference (Soft Sage)
+         ================================================================ -->
+    <section class="ls-section ls-section--sage" id="testing-services">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5" data-anim="fade-up">
+          <div class="col-lg-8">
+            <span class="ls-eyebrow">SERVICE REFERENCE</span>
+            <h2 class="ls-section-title mb-0">What Would You Like to Test?</h2>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6" data-anim="fade-up" data-delay="0">
+            <article class="ls-service-card">
+              <div class="ls-service-media" data-anim="clip-up">
+                <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80"
+                  alt="Chemical Analysis laboratory testing">
+                <span class="ls-service-num">01</span>
+              </div>
+              <div class="ls-service-body">
+                <span class="ls-ref-icon" aria-hidden="true"><i class="bi bi-flask"></i></span>
+                <h3>Chemical Analysis</h3>
+                <p>Investigating chemical composition, purity and properties through advanced analytical methods.</p>
+                <button type="button" class="ls-editorial-link border-0 bg-transparent p-0" data-select-service="Chemical Analysis">
+                  <span>Select Category</span>
+                  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-3 col-md-6" data-anim="fade-up" data-delay="110">
+            <article class="ls-service-card">
+              <div class="ls-service-media" data-anim="clip-up" data-delay="90">
+                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1000&q=80"
+                  alt="Material Testing laboratory evaluation">
+                <span class="ls-service-num">02</span>
+              </div>
+              <div class="ls-service-body">
+                <span class="ls-ref-icon" aria-hidden="true"><i class="bi bi-layers"></i></span>
+                <h3>Material Testing</h3>
+                <p>Evaluating material characteristics, strength, performance and durability.</p>
+                <button type="button" class="ls-editorial-link border-0 bg-transparent p-0" data-select-service="Material Testing">
+                  <span>Select Category</span>
+                  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-3 col-md-6" data-anim="fade-up" data-delay="220">
+            <article class="ls-service-card">
+              <div class="ls-service-media" data-anim="clip-up" data-delay="180">
+                <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=1000&q=80"
+                  alt="Environmental Testing of water and soil samples">
+                <span class="ls-service-num">03</span>
+              </div>
+              <div class="ls-service-body">
+                <span class="ls-ref-icon" aria-hidden="true"><i class="bi bi-droplet-half"></i></span>
+                <h3>Environmental Testing</h3>
+                <p>Supporting environmental assessment through water, soil and related sample testing.</p>
+                <button type="button" class="ls-editorial-link border-0 bg-transparent p-0" data-select-service="Environmental Testing">
+                  <span>Select Category</span>
+                  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-3 col-md-6" data-anim="fade-up" data-delay="330">
+            <article class="ls-service-card">
+              <div class="ls-service-media" data-anim="clip-up" data-delay="270">
+                <img src="https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?auto=format&fit=crop&w=1000&q=80"
+                  alt="Sample Analysis preparation and containers">
+                <span class="ls-service-num">04</span>
+              </div>
+              <div class="ls-service-body">
+                <span class="ls-ref-icon" aria-hidden="true"><i class="bi bi-eyedropper"></i></span>
+                <h3>Sample Analysis</h3>
+                <p>Examining submitted samples through structured preparation, testing and analytical evaluation.</p>
+                <button type="button" class="ls-editorial-link border-0 bg-transparent p-0" data-select-service="Sample Analysis">
+                  <span>Select Category</span>
+                  <i class="bi bi-arrow-up" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 5: Supporting Information Split Section (Pure White)
+         ================================================================ -->
+    <section class="ls-section ls-section--white" id="specific-requirement">
+      <div class="container">
+        <div class="ls-about-cta-split">
+          <div class="ls-about-cta-img" data-anim="clip-right">
+            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1400&q=80"
+              alt="LabSphere scientist working on analytical testing requirements">
+          </div>
+          <div class="ls-about-cta-panel" data-anim="fade-left" data-delay="120">
+            <span class="ls-eyebrow">TAILORED ENQUIRIES</span>
+            <h2>Have a Specific Research Requirement?</h2>
+            <p>
+              Provide your testing objectives and relevant sample details in the enquiry form above so our laboratory
+              team can review your requirements appropriately.
+            </p>
+            <div>
+              <a href="service.html" class="ls-btn ls-btn-copper">
+                <span>Explore Laboratory Services</span>
+                <i class="bi bi-arrow-right ls-btn-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 6: FAQ Section (Warm Ivory)
+         ================================================================ -->
+    <section class="ls-section ls-section--ivory" id="testing-faq">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="mb-5" data-anim="fade-up">
+              <span class="ls-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+              <h2 class="ls-section-title mb-0">Testing Enquiry Guidance</h2>
+            </div>
+
+            <div class="accordion ls-faq-accordion" id="lsTestingFaq" data-anim="fade-up" data-delay="100">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne"
+                    aria-expanded="true" aria-controls="faqOne">
+                    What information should I include in a testing request?
+                  </button>
+                </h3>
+                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#lsTestingFaq">
+                  <div class="accordion-body">
+                    Include your contact details, organization or institution, the relevant laboratory service category,
+                    your sample name or type, a brief sample description, and your testing purpose or research
+                    objective.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                    How do I select the appropriate laboratory service?
+                  </button>
+                </h3>
+                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#lsTestingFaq">
+                  <div class="accordion-body">
+                    Choose Chemical Analysis for chemical composition and purity, Material Testing for material
+                    characteristics, strength, and durability, Environmental Testing for water or soil samples, or
+                    Sample Analysis for structured sample preparation and analytical evaluation.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                    Can I include supporting documents?
+                  </button>
+                </h3>
+                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#lsTestingFaq">
+                  <div class="accordion-body">
+                    Yes, the form includes an optional file input under Additional Information where you can attach a
+                    supporting document for reference alongside your testing notes.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                    How will I be contacted after submitting an enquiry?
+                  </button>
+                </h3>
+                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#lsTestingFaq">
+                  <div class="accordion-body">
+                    You can select Email or Phone as your preferred contact method in the Sample Information section,
+                    or reach LabSphere directly via the Contact page.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reusable Footer Mount -->
+  <div id="ls-footer-mount"></div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="ls-back-top" id="lsBackToTop" aria-label="Back to top">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- LabSphere Modular Scripts -->
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

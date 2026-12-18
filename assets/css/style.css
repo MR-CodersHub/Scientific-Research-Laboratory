@@ -1,0 +1,2617 @@
+/* ==========================================================================
+   LabSphere — Editorial Scientific Design System
+   Palette: Deep Teal (#174B46), Dark Forest (#103631), Warm Ivory (#F6F2E9),
+            Soft Sage (#DCE5DA), Copper (#B77B54), Charcoal (#303A36)
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --ls-teal: #174B46;
+  --ls-teal-hover: #123D39;
+  --ls-forest: #103631;
+  --ls-ivory: #F6F2E9;
+  --ls-sage: #DCE5DA;
+  --ls-copper: #B77B54;
+  --ls-copper-light: #D49A73;
+  --ls-charcoal: #303A36;
+  --ls-white: #FFFFFF;
+  --ls-muted: #777E77;
+
+  /* Light Mode Semantic Tokens */
+  --surface-ivory: var(--ls-ivory);
+  --surface-white: var(--ls-white);
+  --surface-sage: var(--ls-sage);
+  --surface-card: var(--ls-white);
+  --surface-header: rgba(246, 242, 233, 0.94);
+  --surface-header-scrolled: rgba(255, 255, 255, 0.96);
+  --text-heading: var(--ls-charcoal);
+  --text-body: #4A5450;
+  --text-muted: var(--ls-muted);
+  --border-subtle: rgba(23, 75, 70, 0.12);
+  --border-copper: rgba(183, 123, 84, 0.45);
+  --shadow-editorial: 0 18px 42px -18px rgba(16, 54, 49, 0.14);
+  --shadow-editorial-hover: 0 28px 56px -18px rgba(16, 54, 49, 0.22);
+
+  /* Typography */
+  --font-heading: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+
+  /* Geometry & Transitions */
+  --header-height: 82px;
+  --radius-sharp: 2px;
+  --radius-soft: 4px;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-theme: background-color 0.38s ease, color 0.38s ease, border-color 0.38s ease, box-shadow 0.38s ease;
+}
+
+/* Dark Mode Semantic Tokens (Deep Forest + Dark Charcoal + Light Ivory + Sage + Copper) */
+[data-theme="dark"] {
+  --surface-ivory: #121D1B;
+  --surface-white: #172421;
+  --surface-sage: #1B2C28;
+  --surface-card: #192824;
+  --surface-header: rgba(16, 30, 27, 0.94);
+  --surface-header-scrolled: rgba(16, 30, 27, 0.98);
+  --text-heading: #F6F2E9;
+  --text-body: #D2DCD3;
+  --text-muted: #9AA9A0;
+  --border-subtle: rgba(220, 229, 218, 0.12);
+  --border-copper: rgba(212, 154, 115, 0.48);
+  --shadow-editorial: 0 20px 46px -16px rgba(0, 0, 0, 0.50);
+  --shadow-editorial-hover: 0 30px 60px -16px rgba(0, 0, 0, 0.68);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding-top: var(--header-height);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-body);
+  background-color: var(--surface-ivory);
+  overflow-x: hidden;
+  transition: var(--transition-theme);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.ls-drawer-open {
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  transition: color 0.35s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Section Alternation Helpers */
+.ls-section {
+  padding: 6rem 0;
+  position: relative;
+  transition: var(--transition-theme);
+}
+
+.ls-section--ivory { background-color: var(--surface-ivory); }
+.ls-section--white { background-color: var(--surface-white); }
+.ls-section--sage  { background-color: var(--surface-sage); }
+.ls-section--forest {
+  background-color: var(--ls-forest);
+  color: var(--ls-ivory);
+}
+.ls-section--teal {
+  background-color: var(--ls-teal);
+  color: var(--ls-ivory);
+}
+
+.ls-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ls-copper);
+  margin-bottom: 0.9rem;
+}
+
+.ls-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1.5px;
+  background-color: var(--ls-copper);
+  display: inline-block;
+}
+
+.ls-section-title {
+  font-size: clamp(1.95rem, 3.2vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 0.95rem;
+}
+
+.ls-serif-accent {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+.ls-section-desc {
+  font-size: 1.03rem;
+  color: var(--text-body);
+  max-width: 580px;
+}
+
+/* Buttons */
+.ls-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.88rem 1.65rem;
+  border-radius: var(--radius-sharp);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-editorial), background-color 0.3s ease,
+    color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ls-btn-teal {
+  background-color: var(--ls-teal);
+  color: var(--ls-white);
+  border-color: var(--ls-teal);
+}
+
+.ls-btn-teal:hover,
+.ls-btn-teal:focus-visible {
+  background-color: var(--ls-forest);
+  border-color: var(--ls-forest);
+  color: var(--ls-white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(16, 54, 49, 0.52);
+}
+
+[data-theme="dark"] .ls-btn-teal {
+  background-color: var(--ls-copper);
+  border-color: var(--ls-copper);
+  color: var(--ls-white);
+}
+
+[data-theme="dark"] .ls-btn-teal:hover {
+  background-color: #9F6844;
+  border-color: #9F6844;
+}
+
+.ls-btn-outline-dark {
+  background-color: transparent;
+  color: var(--text-heading);
+  border-color: var(--text-heading);
+}
+
+.ls-btn-outline-dark:hover,
+.ls-btn-outline-dark:focus-visible {
+  background-color: var(--ls-teal);
+  border-color: var(--ls-teal);
+  color: var(--ls-white);
+  transform: translateY(-2px);
+}
+
+.ls-btn-copper {
+  background-color: var(--ls-copper);
+  border-color: var(--ls-copper);
+  color: var(--ls-white);
+}
+
+.ls-btn-copper:hover,
+.ls-btn-copper:focus-visible {
+  background-color: #9F6844;
+  border-color: #9F6844;
+  color: var(--ls-white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(183, 123, 84, 0.45);
+}
+
+.ls-btn-outline-ivory {
+  background-color: transparent;
+  color: var(--ls-ivory);
+  border-color: rgba(246, 242, 233, 0.45);
+}
+
+.ls-btn-outline-ivory:hover,
+.ls-btn-outline-ivory:focus-visible {
+  background-color: var(--ls-ivory);
+  color: var(--ls-forest);
+  border-color: var(--ls-ivory);
+  transform: translateY(-2px);
+}
+
+.ls-btn-arrow {
+  font-size: 1rem;
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.ls-btn:hover .ls-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   1. Navbar (Warm Ivory Sticky Header + Copper Underline)
+   ========================================================================== */
+.ls-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1030;
+  height: var(--header-height);
+  background-color: var(--surface-header);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: var(--transition-theme), box-shadow 0.3s ease;
+}
+
+.ls-header.is-scrolled {
+  background-color: var(--surface-header-scrolled);
+  box-shadow: 0 10px 30px -12px rgba(16, 54, 49, 0.16);
+}
+
+.ls-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ls-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ls-teal);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.24rem;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .ls-brand {
+  color: var(--ls-ivory);
+}
+
+.ls-brand-svg {
+  width: 38px;
+  height: 38px;
+}
+
+.ls-brand-accent {
+  color: var(--ls-copper);
+}
+
+.ls-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.ls-nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.2rem;
+}
+
+.ls-nav-link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  padding: 0.45rem 0;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.ls-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--ls-copper);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.ls-nav-link:hover,
+.ls-nav-link.is-active {
+  color: var(--ls-teal);
+}
+
+[data-theme="dark"] .ls-nav-link:hover,
+[data-theme="dark"] .ls-nav-link.is-active {
+  color: var(--ls-copper-light);
+}
+
+.ls-nav-link:hover::after,
+.ls-nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.ls-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.ls-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sharp);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  color: var(--text-heading);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.ls-theme-btn:hover {
+  border-color: var(--ls-copper);
+  color: var(--ls-copper);
+}
+
+.ls-theme-btn--full {
+  width: 100%;
+  height: 42px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ls-nav-cta {
+  padding: 0.6rem 1.08rem;
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+
+/* Mobile Trigger & Drawer */
+.ls-mobile-trigger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+}
+
+.ls-mobile-trigger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-heading);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.ls-mobile-trigger.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ls-mobile-trigger.is-active span:nth-child(2) { opacity: 0; }
+.ls-mobile-trigger.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.ls-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 54, 49, 0.58);
+  backdrop-filter: blur(4px);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.ls-mobile-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ls-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(340px, 88vw);
+  height: 100dvh;
+  background-color: var(--surface-ivory);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s var(--ease-editorial), background-color 0.35s ease;
+  box-shadow: -12px 0 36px rgba(16, 54, 49, 0.28);
+}
+
+.ls-mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+.ls-mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ls-drawer-close {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sharp);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.ls-mobile-nav {
+  padding: 1.15rem 1.4rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ls-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  border-left: 2px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ls-mobile-link:hover,
+.ls-mobile-link.is-active {
+  background-color: var(--surface-sage);
+  border-left-color: var(--ls-copper);
+  color: var(--ls-teal);
+}
+
+[data-theme="dark"] .ls-mobile-link:hover,
+[data-theme="dark"] .ls-mobile-link.is-active {
+  color: var(--ls-copper-light);
+}
+
+.ls-mobile-drawer-foot {
+  padding: 1.25rem 1.4rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   2. Hero Section — Editorial Asymmetric Composition (42% Text / 58% Photo)
+   ========================================================================== */
+.ls-hero {
+  position: relative;
+  background-color: var(--surface-ivory);
+  padding: 3.25rem 0 4.5rem;
+  overflow: hidden;
+}
+
+.ls-hero-bg-grid {
+  position: absolute;
+  top: 24px;
+  left: 3%;
+  width: 210px;
+  height: 210px;
+  background-image: radial-gradient(rgba(23, 75, 70, 0.16) 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="dark"] .ls-hero-bg-grid {
+  background-image: radial-gradient(rgba(220, 229, 218, 0.12) 1.25px, transparent 1.25px);
+}
+
+.ls-hero-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  align-items: center;
+  gap: 2.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ls-hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.ls-hero-copper-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ls-copper);
+  margin-bottom: 1.35rem;
+}
+
+.ls-hero-copper-line {
+  width: 38px;
+  height: 1.5px;
+  background-color: var(--ls-copper);
+  display: inline-block;
+}
+
+.ls-hero-title {
+  font-size: clamp(2.35rem, 4.1vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.35rem;
+  color: var(--text-heading);
+}
+
+.ls-hero-highlight {
+  display: inline-block;
+  position: relative;
+  color: var(--ls-white);
+  background-color: var(--ls-teal);
+  padding: 0.02em 0.28em 0.06em;
+}
+
+.ls-hero-highlight--copper {
+  background-color: var(--ls-copper);
+}
+
+.ls-hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-body);
+  max-width: 490px;
+  margin-bottom: 1.9rem;
+}
+
+.ls-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2.25rem;
+}
+
+.ls-hero-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.35rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.ls-hero-labels span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ls-hero-labels i {
+  color: var(--ls-copper);
+}
+
+/* Right Large Laboratory Photograph (58% width) */
+.ls-hero-visual {
+  position: relative;
+}
+
+.ls-hero-frame {
+  position: relative;
+  height: 580px;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-editorial-hover);
+  background-color: var(--ls-forest);
+}
+
+.ls-hero-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 54, 49, 0.04) 50%, rgba(16, 54, 49, 0.42) 100%);
+  pointer-events: none;
+}
+
+.ls-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* Copper corner frame accent */
+.ls-hero-frame-accent {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 110px;
+  height: 110px;
+  border-top: 2px solid var(--ls-copper);
+  border-right: 2px solid var(--ls-copper);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Small Floating Scientific Information Panel over Hero Image */
+.ls-telemetry-card {
+  position: absolute;
+  left: -34px;
+  bottom: 32px;
+  z-index: 3;
+  width: 280px;
+  background-color: rgba(16, 54, 49, 0.94);
+  backdrop-filter: blur(10px);
+  border-left: 3px solid var(--ls-copper);
+  padding: 1.15rem 1.25rem;
+  color: var(--ls-ivory);
+  box-shadow: 0 22px 44px -12px rgba(16, 54, 49, 0.55);
+}
+
+.ls-telemetry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ls-copper-light);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(246, 242, 233, 0.15);
+}
+
+.ls-telemetry-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #74D3AE;
+}
+
+.ls-telemetry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.ls-telemetry-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.81rem;
+}
+
+.ls-telemetry-item span {
+  color: rgba(246, 242, 233, 0.74);
+}
+
+.ls-telemetry-item strong {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ls-white);
+}
+
+/* ==========================================================================
+   3. Laboratory Services — Image-Based Editorial Cards (Pure White Section)
+   ========================================================================== */
+.ls-service-card {
+  background-color: var(--surface-ivory);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.36s var(--ease-editorial), box-shadow 0.36s var(--ease-editorial),
+    border-color 0.36s ease;
+}
+
+.ls-service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-editorial-hover);
+  border-color: var(--border-copper);
+}
+
+.ls-service-media {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+}
+
+.ls-service-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.ls-service-card:hover .ls-service-media img {
+  transform: scale(1.07);
+}
+
+.ls-service-num {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background-color: var(--ls-forest);
+  color: var(--ls-copper-light);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 0.42rem 0.85rem;
+}
+
+.ls-service-body {
+  padding: 1.6rem 1.5rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  transition: transform 0.36s var(--ease-editorial);
+}
+
+.ls-service-card:hover .ls-service-body {
+  transform: translateY(-2px);
+}
+
+.ls-service-copper-bar {
+  width: 32px;
+  height: 2px;
+  background-color: var(--ls-copper);
+  margin-bottom: 0.95rem;
+  transition: width 0.38s var(--ease-editorial);
+}
+
+.ls-service-card:hover .ls-service-copper-bar {
+  width: 68px;
+}
+
+.ls-service-body h3 {
+  font-size: 1.16rem;
+  margin-bottom: 0.65rem;
+}
+
+.ls-service-body p {
+  font-size: 0.93rem;
+  color: var(--text-body);
+  margin-bottom: 1.35rem;
+  flex-grow: 1;
+}
+
+.ls-editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ls-teal);
+  transition: color 0.25s ease;
+}
+
+[data-theme="dark"] .ls-editorial-link {
+  color: var(--ls-copper-light);
+}
+
+.ls-editorial-link i {
+  color: var(--ls-copper);
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.ls-editorial-link:hover {
+  color: var(--ls-copper);
+}
+
+.ls-editorial-link:hover i {
+  transform: translateX(5px);
+}
+
+/* ==========================================================================
+   4. LabSphere Advantage — Dark Forest Editorial Feature Section
+   ========================================================================== */
+.ls-advantage-section h2,
+.ls-advantage-section h3 {
+  color: var(--ls-ivory);
+}
+
+.ls-advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.ls-advantage-col {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.ls-advantage-divider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(246, 242, 233, 0.16);
+  overflow: hidden;
+}
+
+.ls-advantage-divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 100%;
+  background-color: var(--ls-copper);
+  transition: width 0.45s var(--ease-editorial);
+}
+
+.ls-advantage-col:hover .ls-advantage-divider::after {
+  width: 100%;
+}
+
+.ls-advantage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.ls-advantage-num {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--ls-copper-light);
+}
+
+.ls-advantage-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(246, 242, 233, 0.22);
+  color: var(--ls-ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.ls-advantage-col:hover .ls-advantage-icon {
+  border-color: var(--ls-copper);
+  background-color: var(--ls-copper);
+  transform: translateY(-3px);
+}
+
+.ls-advantage-col h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.65rem;
+}
+
+.ls-advantage-col p {
+  font-size: 0.93rem;
+  color: rgba(246, 242, 233, 0.78);
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   5. About LabSphere — Signature Overlapping Image (Left) & Deep Teal Panel (Right)
+   ========================================================================== */
+.ls-about-section {
+  overflow: hidden;
+}
+
+.ls-about-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  position: relative;
+}
+
+.ls-about-photo-wrap {
+  position: relative;
+  height: 560px;
+  margin-left: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-editorial-hover);
+  background-color: var(--ls-forest);
+}
+
+.ls-about-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+}
+
+.ls-about-teal-panel {
+  position: relative;
+  z-index: 2;
+  background-color: var(--ls-teal);
+  color: var(--ls-ivory);
+  padding: 3.1rem 2.85rem;
+  margin-left: -90px;
+  border-top: 3px solid var(--ls-copper);
+  box-shadow: 0 28px 56px -16px rgba(16, 54, 49, 0.42);
+}
+
+.ls-about-teal-panel h2 {
+  color: var(--ls-white);
+  font-size: clamp(1.8rem, 2.8vw, 2.35rem);
+  margin-bottom: 1.1rem;
+}
+
+.ls-about-intro {
+  color: rgba(246, 242, 233, 0.88);
+  font-size: 0.98rem;
+  margin-bottom: 1.75rem;
+}
+
+.ls-about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.35rem 0;
+  margin-bottom: 1.85rem;
+  border-top: 1px solid rgba(246, 242, 233, 0.18);
+  border-bottom: 1px solid rgba(246, 242, 233, 0.18);
+}
+
+.ls-about-highlight-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ls-white);
+}
+
+.ls-about-highlight-row i {
+  color: var(--ls-copper-light);
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   6. Research Highlights — Soft Sage Editorial Showcase (Featured + 2 Cards)
+   ========================================================================== */
+.ls-research-featured {
+  position: relative;
+  height: 100%;
+  min-height: 490px;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-editorial);
+}
+
+.ls-research-featured img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.ls-research-featured:hover img {
+  transform: scale(1.06);
+}
+
+.ls-research-featured-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 54, 49, 0.08) 28%, rgba(16, 54, 49, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.35rem;
+  color: var(--ls-ivory);
+}
+
+.ls-research-cat {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ls-copper-light);
+  border-bottom: 1.5px solid var(--ls-copper);
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.8rem;
+}
+
+.ls-research-featured-overlay h3 {
+  color: var(--ls-white);
+  font-size: 1.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.ls-research-featured-overlay p {
+  color: rgba(246, 242, 233, 0.86);
+  max-width: 480px;
+  margin-bottom: 1.2rem;
+}
+
+.ls-research-subcard {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.44fr 0.56fr;
+  flex: 1;
+  box-shadow: var(--shadow-editorial);
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
+}
+
+.ls-research-subcard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-editorial-hover);
+}
+
+.ls-research-submedia {
+  overflow: hidden;
+  min-height: 210px;
+}
+
+.ls-research-submedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.ls-research-subcard:hover .ls-research-submedia img {
+  transform: scale(1.07);
+}
+
+.ls-research-subbody {
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ls-research-subbody .ls-research-cat {
+  color: var(--ls-copper);
+}
+
+.ls-research-subbody h3 {
+  font-size: 1.14rem;
+  margin-bottom: 0.55rem;
+}
+
+.ls-research-subbody p {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   7. Advanced Equipment Section (1 Large Featured + 3 Supporting Cards)
+   ========================================================================== */
+.ls-equip-featured {
+  position: relative;
+  height: 100%;
+  min-height: 460px;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--ls-forest);
+}
+
+.ls-equip-featured img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.ls-equip-featured:hover img {
+  transform: scale(1.06);
+}
+
+.ls-equip-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 54, 49, 0.92) 100%);
+  color: var(--ls-ivory);
+}
+
+.ls-equip-label {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ls-copper-light);
+  margin-bottom: 0.35rem;
+}
+
+.ls-equip-caption h3 {
+  color: var(--ls-white);
+  font-size: 1.45rem;
+  margin-bottom: 0;
+}
+
+.ls-equip-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  height: 100%;
+}
+
+.ls-equip-row-card {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 142px;
+  background-color: var(--surface-ivory);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  flex: 1;
+  transition: transform 0.32s var(--ease-editorial), border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.ls-equip-row-card:hover {
+  transform: translateX(5px);
+  border-color: var(--border-copper);
+  box-shadow: var(--shadow-editorial);
+}
+
+.ls-equip-row-img {
+  height: 100%;
+  min-height: 138px;
+  overflow: hidden;
+}
+
+.ls-equip-row-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.ls-equip-row-card:hover .ls-equip-row-img img {
+  transform: scale(1.08);
+}
+
+.ls-equip-row-body {
+  padding: 1rem 1.25rem 1rem 0;
+}
+
+.ls-equip-row-body .ls-equip-label {
+  color: var(--ls-copper);
+}
+
+.ls-equip-row-body h3 {
+  font-size: 1.08rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   8. Knowledge & Discovery — Editorial Magazine Article Cards
+   ========================================================================== */
+.ls-article-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
+}
+
+.ls-article-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-editorial-hover);
+}
+
+.ls-article-thumb {
+  height: 235px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ls-article-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.ls-article-card:hover .ls-article-thumb img {
+  transform: scale(1.06);
+}
+
+.ls-article-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ls-article-cat {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ls-copper);
+  margin-bottom: 0.65rem;
+}
+
+.ls-article-body h3 {
+  font-size: 1.2rem;
+  line-height: 1.32;
+  margin-bottom: 0.75rem;
+}
+
+.ls-article-body p {
+  font-size: 0.93rem;
+  color: var(--text-body);
+  margin-bottom: 1.45rem;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   9. Final Testing Request CTA (Deep Teal Band + Sample Photo)
+   ========================================================================== */
+.ls-cta-band {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 0;
+}
+
+.ls-cta-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(246, 242, 233, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 242, 233, 0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
+  pointer-events: none;
+}
+
+.ls-cta-band h2 {
+  color: var(--ls-white);
+  font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+  margin-bottom: 1rem;
+}
+
+.ls-cta-band p {
+  color: rgba(246, 242, 233, 0.84);
+  font-size: 1.03rem;
+  max-width: 560px;
+  margin-bottom: 2rem;
+}
+
+.ls-cta-photo-frame {
+  position: relative;
+  height: 340px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  border-left: 4px solid var(--ls-copper);
+  background-color: var(--ls-forest);
+  box-shadow: 0 24px 48px -12px rgba(10, 32, 29, 0.55);
+}
+
+.ls-cta-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   10. Footer (Dark Forest #103631)
+   ========================================================================== */
+.ls-footer {
+  background-color: var(--ls-forest);
+  color: rgba(246, 242, 233, 0.78);
+  padding: 4.5rem 0 2rem;
+  position: relative;
+}
+
+.ls-footer-copper-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ls-copper) 0%, rgba(183, 123, 84, 0.25) 60%, transparent 100%);
+}
+
+.ls-footer-top {
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(246, 242, 233, 0.12);
+}
+
+.ls-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ls-white);
+  font-family: var(--font-heading);
+  font-size: 1.28rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.ls-footer-wordmark span {
+  color: var(--ls-copper-light);
+}
+
+.ls-footer-intro {
+  font-size: 0.93rem;
+  color: rgba(246, 242, 233, 0.72);
+  max-width: 310px;
+  margin-bottom: 1.4rem;
+}
+
+.ls-footer-socials {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.ls-social-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(246, 242, 233, 0.18);
+  color: var(--ls-ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.ls-social-btn:hover {
+  background-color: var(--ls-copper);
+  border-color: var(--ls-copper);
+  color: var(--ls-white);
+  transform: translateY(-2px);
+}
+
+.ls-footer-title {
+  color: var(--ls-copper-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.ls-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.ls-footer-list a,
+.ls-footer-link-btn {
+  font-size: 0.9rem;
+  color: rgba(246, 242, 233, 0.76);
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: inline-block;
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.ls-footer-list a:hover,
+.ls-footer-link-btn:hover {
+  color: var(--ls-copper-light);
+  transform: translateX(4px);
+}
+
+.ls-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(246, 242, 233, 0.12);
+}
+
+.ls-footer-contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.87rem;
+  color: rgba(246, 242, 233, 0.78);
+}
+
+.ls-footer-contact-row i {
+  color: var(--ls-copper-light);
+  margin-top: 3px;
+}
+
+.ls-footer-contact-row:hover {
+  color: var(--ls-white);
+}
+
+.ls-footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: rgba(246, 242, 233, 0.62);
+}
+
+.ls-footer-legal {
+  display: flex;
+  gap: 1.35rem;
+}
+
+.ls-footer-legal a:hover {
+  color: var(--ls-copper-light);
+}
+
+/* ==========================================================================
+   11. Back to Top & Testing Request Modal
+   ========================================================================== */
+.ls-back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 990;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(246, 242, 233, 0.25);
+  background-color: var(--ls-teal);
+  color: var(--ls-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  box-shadow: 0 12px 28px -8px rgba(16, 54, 49, 0.5);
+  transition: opacity 0.28s ease, visibility 0.28s ease, transform 0.28s ease, background-color 0.25s ease;
+}
+
+.ls-back-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ls-back-top:hover {
+  background-color: var(--ls-copper);
+}
+
+.ls-modal-content {
+  background-color: var(--surface-white);
+  color: var(--text-heading);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+}
+
+.ls-modal-content .form-control,
+.ls-modal-content .form-select {
+  background-color: var(--surface-ivory);
+  color: var(--text-heading);
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-sharp);
+}
+
+.ls-modal-content .form-control:focus,
+.ls-modal-content .form-select:focus {
+  border-color: var(--ls-copper);
+  box-shadow: 0 0 0 0.2rem rgba(183, 123, 84, 0.22);
+}
+
+[data-theme="dark"] .ls-modal-content .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ==========================================================================
+   About Page — Editorial Identity, Staggered Expertise, Commitment & Split CTA
+   ========================================================================== */
+.ls-identity-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.ls-identity-lead {
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text-heading);
+  margin-bottom: 1.25rem;
+}
+
+.ls-identity-rule {
+  width: 56px;
+  height: 2px;
+  background-color: var(--ls-copper);
+  margin: 1.5rem 0;
+}
+
+.ls-identity-visual {
+  position: relative;
+  padding-bottom: 3.25rem;
+  padding-right: 2.5rem;
+}
+
+.ls-identity-main-img {
+  height: 460px;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-editorial-hover);
+  background-color: var(--ls-forest);
+}
+
+.ls-identity-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-identity-overlap-img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 245px;
+  height: 210px;
+  overflow: hidden;
+  border: 4px solid var(--surface-white);
+  border-top: 4px solid var(--ls-copper);
+  box-shadow: var(--shadow-editorial-hover);
+  background-color: var(--ls-forest);
+}
+
+.ls-identity-overlap-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Staggered Scientific Expertise Panels */
+.ls-stagger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.ls-stagger-panel {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  box-shadow: var(--shadow-editorial);
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial), border-color 0.35s ease;
+}
+
+.ls-stagger-panel:nth-child(2) {
+  margin-top: 3rem;
+}
+
+.ls-stagger-panel:nth-child(3) {
+  margin-top: 6rem;
+}
+
+.ls-stagger-panel:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-editorial-hover);
+  border-color: var(--border-copper);
+}
+
+.ls-stagger-media {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  background-color: var(--ls-forest);
+}
+
+.ls-stagger-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.ls-stagger-panel:hover .ls-stagger-media img {
+  transform: scale(1.06);
+}
+
+.ls-stagger-num {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: var(--ls-forest);
+  color: var(--ls-copper-light);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  padding: 0.25rem 0.7rem;
+  border-left: 2px solid var(--ls-copper);
+}
+
+.ls-stagger-body {
+  padding: 1.85rem;
+}
+
+.ls-stagger-body h3 {
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.ls-stagger-body p {
+  font-size: 0.94rem;
+  color: var(--text-body);
+  margin-bottom: 0;
+}
+
+/* Commitment Dark Teal Section */
+.ls-commitment-section {
+  position: relative;
+  overflow: hidden;
+  padding: 6.25rem 0;
+}
+
+.ls-commitment-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ls-commitment-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+}
+
+.ls-commitment-title {
+  color: var(--ls-white);
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  margin-bottom: 2.75rem;
+}
+
+.ls-commitment-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  border-top: 1px solid rgba(246, 242, 233, 0.2);
+  padding-top: 2.25rem;
+}
+
+.ls-commitment-item {
+  border-left: 2px solid var(--ls-copper);
+  padding-left: 1.35rem;
+}
+
+.ls-commitment-item span {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--ls-copper-light);
+  margin-bottom: 0.4rem;
+}
+
+.ls-commitment-item h3 {
+  color: var(--ls-white);
+  font-size: 1.25rem;
+  margin-bottom: 0;
+}
+
+/* Final Split CTA (Photo + Deep Teal Panel) */
+.ls-about-cta-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  box-shadow: var(--shadow-editorial-hover);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+}
+
+.ls-about-cta-img {
+  min-height: 390px;
+  background-color: var(--ls-forest);
+  overflow: hidden;
+}
+
+.ls-about-cta-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-about-cta-panel {
+  background-color: var(--ls-teal);
+  color: var(--ls-ivory);
+  padding: 3.5rem 3.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 3px solid var(--ls-copper);
+}
+
+.ls-about-cta-panel h2 {
+  color: var(--ls-white);
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  margin-bottom: 1rem;
+}
+
+.ls-about-cta-panel p {
+  color: rgba(246, 242, 233, 0.86);
+  margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   Laboratory Page (service.html) — Alternating Service Sections & Timeline
+   ========================================================================== */
+.ls-service-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.75rem;
+  align-items: center;
+}
+
+.ls-service-detail-grid--reverse .ls-service-detail-visual {
+  order: 2;
+}
+
+.ls-service-detail-grid--reverse .ls-service-detail-copy {
+  order: 1;
+}
+
+.ls-service-detail-visual {
+  position: relative;
+  padding-bottom: 2.75rem;
+  padding-right: 2.25rem;
+}
+
+.ls-service-detail-visual--left-detail {
+  padding-right: 0;
+  padding-left: 2.25rem;
+}
+
+.ls-service-detail-main {
+  height: 450px;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-editorial-hover);
+  background-color: var(--ls-forest);
+}
+
+.ls-service-detail-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.ls-service-detail-visual:hover .ls-service-detail-main img {
+  transform: scale(1.04);
+}
+
+.ls-service-detail-inset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 220px;
+  height: 185px;
+  overflow: hidden;
+  border: 4px solid var(--surface-white);
+  border-top: 4px solid var(--ls-copper);
+  box-shadow: var(--shadow-editorial-hover);
+  background-color: var(--ls-forest);
+}
+
+.ls-service-detail-visual--left-detail .ls-service-detail-inset {
+  right: auto;
+  left: 0;
+}
+
+.ls-service-detail-inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-service-lead {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 1rem;
+}
+
+.ls-capability-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ls-capability-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.ls-capability-item i {
+  color: var(--ls-copper);
+}
+
+/* Horizontal Workflow Timeline */
+.ls-workflow-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-top: 1.5rem;
+}
+
+.ls-workflow-line {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: rgba(183, 123, 84, 0.25);
+  z-index: 0;
+}
+
+.ls-workflow-line-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--ls-copper);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.2s var(--ease-editorial);
+}
+
+.ls-workflow-track.is-visible .ls-workflow-line-fill {
+  transform: scaleX(1);
+}
+
+.ls-workflow-step {
+  position: relative;
+  z-index: 1;
+}
+
+.ls-workflow-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--surface-ivory);
+  padding-right: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.ls-workflow-num {
+  width: 58px;
+  height: 58px;
+  background-color: var(--ls-teal);
+  color: var(--ls-white);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 3px solid var(--ls-copper);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.ls-workflow-step:hover .ls-workflow-num {
+  background-color: var(--ls-copper);
+  transform: translateY(-3px);
+}
+
+.ls-workflow-icon {
+  font-size: 1.2rem;
+  color: var(--ls-copper);
+}
+
+.ls-workflow-step h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.55rem;
+}
+
+.ls-workflow-step p {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  margin-bottom: 0;
+}
+
+/* Deep Teal Equipment Gallery (service.html) */
+.ls-equip-dark-section h2,
+.ls-equip-dark-section h3 {
+  color: var(--ls-white);
+}
+
+.ls-equip-dark-card {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 142px;
+  background-color: rgba(16, 54, 49, 0.72);
+  border: 1px solid rgba(246, 242, 233, 0.16);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  flex: 1;
+  transition: transform 0.32s var(--ease-editorial), border-color 0.32s ease;
+}
+
+.ls-equip-dark-card:hover {
+  transform: translateX(5px);
+  border-color: var(--ls-copper);
+}
+
+.ls-equip-dark-card p {
+  font-size: 0.86rem;
+  color: rgba(246, 242, 233, 0.78);
+  margin-bottom: 0;
+  margin-top: 0.3rem;
+}
+
+/* ==========================================================================
+   Research Projects Page (research.html) — Masonry Gallery
+   ========================================================================== */
+.ls-research-masonry {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 230px;
+  gap: 1.35rem;
+}
+
+.ls-gallery-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  background-color: var(--ls-forest);
+  border: 1px solid var(--border-subtle);
+  grid-column: span 4;
+}
+
+.ls-gallery-tile--tall {
+  grid-column: span 5;
+  grid-row: span 2;
+}
+
+.ls-gallery-tile--wide {
+  grid-column: span 7;
+}
+
+.ls-gallery-tile--mid {
+  grid-column: span 3;
+}
+
+.ls-gallery-tile--half {
+  grid-column: span 4;
+}
+
+.ls-gallery-tile--five {
+  grid-column: span 5;
+}
+
+.ls-gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-editorial);
+}
+
+.ls-gallery-tile:hover img {
+  transform: scale(1.07);
+}
+
+.ls-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 54, 49, 0.04) 45%, rgba(16, 54, 49, 0.90) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.4rem 1.5rem;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.35s ease, background 0.35s ease;
+}
+
+.ls-gallery-tile:hover .ls-gallery-overlay {
+  border-bottom-color: var(--ls-copper);
+}
+
+.ls-gallery-tag {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ls-copper-light);
+  margin-bottom: 0.25rem;
+}
+
+.ls-gallery-overlay h3 {
+  color: var(--ls-white);
+  font-size: 1.05rem;
+  margin-bottom: 0;
+  transform: translateY(4px);
+  transition: transform 0.32s var(--ease-editorial);
+}
+
+.ls-gallery-tile:hover .ls-gallery-overlay h3 {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Equipment Page (equipments.html) — Dark Teal Panel & Lightbox Trigger
+   ========================================================================== */
+.ls-equip-teal-panel {
+  background-color: var(--ls-teal);
+  color: var(--ls-ivory);
+  padding: 3rem 2.75rem;
+  border-top: 3px solid var(--ls-copper);
+  box-shadow: var(--shadow-editorial-hover);
+}
+
+.ls-equip-teal-panel h2 {
+  color: var(--ls-white);
+}
+
+.ls-equip-teal-panel p {
+  color: rgba(246, 242, 233, 0.88);
+}
+
+.ls-gallery-tile[data-ls-lightbox] {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Testing Request Page (testing-request.html)
+   ========================================================================== */
+.ls-hero-frame--curved {
+  border-radius: 130px 4px 4px 4px;
+}
+
+.ls-hero-frame--curved::after {
+  background: linear-gradient(180deg, rgba(246, 242, 233, 0.16) 0%, rgba(16, 54, 49, 0.44) 100%);
+}
+
+.ls-testing-card {
+  background-color: var(--surface-ivory);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--ls-teal);
+  border-radius: var(--radius-soft);
+  padding: 3rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+[data-theme="dark"] .ls-testing-card {
+  border-top-color: var(--ls-copper);
+}
+
+.ls-form-section {
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ls-form-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.ls-form-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.ls-form-step-badge {
+  width: 34px;
+  height: 34px;
+  background-color: var(--ls-teal);
+  color: var(--ls-white);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--ls-copper);
+  flex-shrink: 0;
+}
+
+.ls-form-section-head h3 {
+  font-size: 1.16rem;
+  margin-bottom: 0;
+}
+
+.ls-testing-card .form-label {
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 0.42rem;
+}
+
+.ls-req-star {
+  color: var(--ls-copper);
+}
+
+.ls-testing-card .form-control,
+.ls-testing-card .form-select {
+  background-color: var(--surface-white);
+  color: var(--text-heading);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ls-testing-card .form-control:focus,
+.ls-testing-card .form-select:focus {
+  border-color: var(--ls-teal);
+  box-shadow: 0 0 0 0.2rem rgba(23, 75, 70, 0.16);
+}
+
+[data-theme="dark"] .ls-testing-card .form-control:focus,
+[data-theme="dark"] .ls-testing-card .form-select:focus {
+  border-color: var(--ls-copper);
+  box-shadow: 0 0 0 0.2rem rgba(183, 123, 84, 0.22);
+}
+
+.ls-testing-confirmation {
+  display: none;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-copper);
+  border-left: 4px solid var(--ls-teal);
+  border-radius: var(--radius-soft);
+  padding: 2rem;
+  margin-top: 1.75rem;
+}
+
+.ls-testing-confirmation.is-visible {
+  display: block;
+}
+
+.ls-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem 1.5rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ls-summary-item span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ls-copper);
+}
+
+.ls-summary-item strong {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  color: var(--text-heading);
+}
+
+/* 3-Step Next Process */
+.ls-next-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.ls-next-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--ls-copper);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow-editorial);
+}
+
+.ls-next-num {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--ls-teal);
+  margin-bottom: 0.9rem;
+  display: block;
+}
+
+[data-theme="dark"] .ls-next-num {
+  color: var(--ls-copper-light);
+}
+
+/* Service Reference Card Icon */
+.ls-ref-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sharp);
+  background-color: var(--surface-sage);
+  color: var(--ls-teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+[data-theme="dark"] .ls-ref-icon {
+  color: var(--ls-copper-light);
+}
+
+/* FAQ Accordion */
+.ls-faq-accordion .accordion-item {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp) !important;
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+}
+
+.ls-faq-accordion .accordion-button {
+  background-color: var(--surface-white);
+  color: var(--text-heading);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 1.2rem 1.35rem;
+  box-shadow: none;
+}
+
+.ls-faq-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--surface-sage);
+  color: var(--ls-teal);
+}
+
+[data-theme="dark"] .ls-faq-accordion .accordion-button:not(.collapsed) {
+  color: var(--ls-copper-light);
+}
+
+.ls-faq-accordion .accordion-body {
+  color: var(--text-body);
+  padding: 1.15rem 1.35rem 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Publications Page (blog.html) — Academic Journal Archive
+   ========================================================================== */
+.ls-featured-pub {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background-color: var(--surface-ivory);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--ls-copper);
+  box-shadow: var(--shadow-editorial);
+  overflow: hidden;
+}
+
+.ls-featured-pub-img {
+  min-height: 360px;
+  background-color: var(--ls-forest);
+  overflow: hidden;
+}
+
+.ls-featured-pub-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.ls-featured-pub:hover .ls-featured-pub-img img {
+  transform: scale(1.04);
+}
+
+.ls-featured-pub-body {
+  padding: 2.75rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ls-pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+  margin-bottom: 0.85rem;
+}
+
+.ls-pub-badge {
+  font-family: var(--font-heading);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ls-copper);
+  border-bottom: 1.5px solid var(--ls-copper);
+  padding-bottom: 0.15rem;
+}
+
+.ls-pub-readtime {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Archive Toolbar */
+.ls-archive-toolbar {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ls-archive-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ls-cat-pill {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-ivory);
+  color: var(--text-heading);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ls-cat-pill:hover {
+  border-color: var(--ls-copper);
+}
+
+.ls-cat-pill.is-active {
+  background-color: var(--ls-teal);
+  border-color: var(--ls-teal);
+  color: var(--ls-white);
+}
+
+[data-theme="dark"] .ls-cat-pill.is-active {
+  background-color: var(--ls-copper);
+  border-color: var(--ls-copper);
+}
+
+.ls-archive-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  max-width: 340px;
+  min-width: 240px;
+}
+
+.ls-archive-search input {
+  background-color: var(--surface-ivory);
+  color: var(--text-heading);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.ls-archive-search input:focus {
+  outline: none;
+  border-color: var(--ls-teal);
+}
+
+/* Academic Archive Card */
+.ls-journal-card {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sharp);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.32s var(--ease-editorial), box-shadow 0.32s var(--ease-editorial), border-color 0.32s ease;
+}
+
+.ls-journal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-editorial-hover);
+  border-color: var(--border-copper);
+}
+
+.ls-journal-thumb {
+  height: 205px;
+  overflow: hidden;
+  background-color: var(--ls-forest);
+}
+
+.ls-journal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.ls-journal-card:hover .ls-journal-thumb img {
+  transform: scale(1.05);
+}
+
+.ls-journal-body {
+  padding: 1.6rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ls-journal-body h3 {
+  font-size: 1.14rem;
+  line-height: 1.35;
+  margin-bottom: 0.7rem;
+}
+
+.ls-journal-body p {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  margin-bottom: 1.35rem;
+  flex-grow: 1;
+}
+
+.ls-empty-archive {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Contact Page (contact.html) — Info Cards & Map Embed
+   ========================================================================== */
+.ls-contact-info-card {
+  background-color: var(--surface-ivory);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--ls-copper);
+  padding: 2rem 1.75rem;
+  height: 100%;
+  transition: transform 0.32s var(--ease-editorial), box-shadow 0.32s var(--ease-editorial), border-color 0.32s ease;
+}
+
+.ls-contact-info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-editorial-hover);
+  border-color: var(--border-copper);
+}
+
+.ls-contact-icon {
+  width: 46px;
+  height: 46px;
+  background-color: var(--ls-teal);
+  color: var(--ls-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+[data-theme="dark"] .ls-contact-icon {
+  background-color: var(--ls-copper);
+}
+
+.ls-map-embed {
+  height: 390px;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--ls-copper);
+  overflow: hidden;
+  box-shadow: var(--shadow-editorial);
+}
+
+.ls-map-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

@@ -1,0 +1,370 @@
+/* ==========================================================================
+   LabSphere — Responsive Layout (1920px, 1440px, 1024px, 768px, 425px, 375px)
+   ========================================================================== */
+
+@media (max-width: 1399.98px) {
+  .ls-nav-list {
+    gap: 0.95rem;
+  }
+
+  .ls-nav-link {
+    font-size: 0.78rem;
+  }
+
+  .ls-about-photo-wrap {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .ls-nav,
+  .ls-nav-cta {
+    display: none;
+  }
+
+  .ls-mobile-trigger {
+    display: inline-flex;
+  }
+
+  .ls-hero-frame {
+    height: 500px;
+  }
+
+  .ls-about-teal-panel {
+    margin-left: -70px;
+    padding: 2.5rem 2.25rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ls-section {
+    padding: 4.5rem 0;
+  }
+
+  .ls-hero {
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .ls-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .ls-hero-frame {
+    height: 400px;
+  }
+
+  .ls-telemetry-card {
+    left: 20px;
+    bottom: 20px;
+  }
+
+  .ls-advantage-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem 1.75rem;
+  }
+
+  /* Stack About Overlapping Layout Cleanly */
+  .ls-about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-about-photo-wrap {
+    height: 360px;
+  }
+
+  .ls-about-teal-panel {
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -56px;
+    width: calc(100% - 2.5rem);
+    padding: 2.35rem 2rem;
+  }
+
+  .ls-research-featured {
+    min-height: 380px;
+  }
+
+  .ls-equip-featured {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  .ls-section {
+    padding: 3.5rem 0;
+  }
+
+  .ls-hero-frame {
+    height: 300px;
+  }
+
+  .ls-hero-frame-accent {
+    display: none;
+  }
+
+  .ls-hero-actions .ls-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ls-telemetry-card {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .ls-advantage-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .ls-about-photo-wrap {
+    height: 270px;
+  }
+
+  .ls-about-teal-panel {
+    width: 100%;
+    margin-top: 0;
+    padding: 2rem 1.5rem;
+  }
+
+  .ls-research-subcard {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-research-submedia {
+    min-height: 190px;
+    height: 190px;
+  }
+
+  .ls-equip-row-card {
+    grid-template-columns: 115px 1fr;
+    gap: 1rem;
+  }
+
+  .ls-equip-row-img {
+    min-height: 112px;
+  }
+
+  .ls-cta-band {
+    padding: 3.75rem 0;
+  }
+
+  .ls-cta-band .ls-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ls-cta-photo-frame {
+    height: 240px;
+  }
+}
+
+@media (max-width: 425px) {
+  .ls-hero-title {
+    font-size: 2rem;
+  }
+
+  .ls-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* About Page Responsive Rules */
+@media (max-width: 991.98px) {
+  .ls-identity-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .ls-stagger-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ls-stagger-panel:nth-child(2),
+  .ls-stagger-panel:nth-child(3) {
+    margin-top: 0;
+  }
+
+  .ls-commitment-list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .ls-about-cta-split {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-about-cta-img {
+    min-height: 290px;
+    height: 290px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ls-identity-visual {
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .ls-identity-main-img {
+    height: 300px;
+  }
+
+  .ls-identity-overlap-img {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-top: 1rem;
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--ls-copper);
+  }
+
+  .ls-stagger-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-about-cta-panel {
+    padding: 2.25rem 1.6rem;
+  }
+}
+
+/* Laboratory Page Responsive Rules */
+@media (max-width: 991.98px) {
+  .ls-service-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .ls-service-detail-grid--reverse .ls-service-detail-visual {
+    order: 0;
+  }
+
+  .ls-service-detail-grid--reverse .ls-service-detail-copy {
+    order: 0;
+  }
+
+  .ls-workflow-track {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+
+  .ls-workflow-line {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ls-service-detail-visual,
+  .ls-service-detail-visual--left-detail {
+    padding-right: 0;
+    padding-left: 0;
+    padding-bottom: 0;
+  }
+
+  .ls-service-detail-main {
+    height: 290px;
+  }
+
+  .ls-service-detail-inset {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    margin-top: 1rem;
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--ls-copper);
+  }
+
+  .ls-workflow-track {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    border-left: 2px solid rgba(183, 123, 84, 0.45);
+    padding-left: 1.35rem;
+    padding-top: 0;
+  }
+
+  .ls-workflow-node {
+    padding-right: 0;
+  }
+
+  .ls-equip-dark-card {
+    grid-template-columns: 115px 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Research Projects Page Responsive Rules */
+@media (max-width: 991.98px) {
+  .ls-research-masonry {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 240px;
+  }
+
+  .ls-gallery-tile,
+  .ls-gallery-tile--tall,
+  .ls-gallery-tile--wide,
+  .ls-gallery-tile--mid,
+  .ls-gallery-tile--half,
+  .ls-gallery-tile--five {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ls-research-masonry {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 230px;
+  }
+}
+
+/* Testing Request Page Responsive Rules */
+@media (max-width: 991.98px) {
+  .ls-testing-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .ls-next-grid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ls-hero-frame--curved {
+    border-radius: 64px 4px 4px 4px;
+  }
+
+  .ls-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Publications Page Responsive Rules */
+@media (max-width: 991.98px) {
+  .ls-featured-pub {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-featured-pub-img {
+    min-height: 270px;
+    height: 270px;
+  }
+
+  .ls-featured-pub-body {
+    padding: 2rem 1.75rem;
+  }
+
+  .ls-archive-search {
+    max-width: 100%;
+    width: 100%;
+  }
+}
